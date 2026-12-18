@@ -1,15 +1,14 @@
-import os
-import openai
-#openai.api_key = os.getenv("OPENAI_API_KEY")
-openai.api_key = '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'
+from dotenv import load_dotenv
+from openai import OpenAI
 
+load_dotenv()
 
-completion = openai.ChatCompletion.create(
-  model="gpt-3.5-turbo",
-  messages=[
-    {"role": "system", "content": "You are a poetic assistant, skilled in explaining complex programming concepts with creative flair."},
-    {"role": "user", "content": "Compose a poem that explains the concept of recursion in programming."}
-  ]
+client = OpenAI()
+
+response = client.responses.create(
+    model="gpt-6.3-astra",
+    instructions="You are a coding assistant for mathematical computation in python",
+    input="Create a python script that uses the networkx and svgwrite packages/libraries to make an svg file for a user input adjacency matrix. Put this file in the same directory as this script.",
 )
 
-print(completion.choices[0].message)
+print(response.output_text)
